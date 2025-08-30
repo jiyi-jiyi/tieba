@@ -37,7 +37,7 @@ async def fetch_page(page_num, info_lock, authors_lock, commentsinf_lock, conten
     global index
     global commentsinf
     tnum = 1
-    res = await get_threads("梦想紫", 100, page_num)
+    res = await get_threads("", 100, page_num)
     for thread in res:
         pnum = 1
         if thread.create_time > 1751299200 and thread.create_time < 1753977600:
@@ -172,4 +172,5 @@ if __name__ == "__main__":
     with pandas.ExcelWriter('./2025/7月统计' + '.xlsx') as writer:
         info_df.to_excel(writer, sheet_name='Sheet1')
         authors_df.to_excel(writer, sheet_name='Sheet2')
+
         comments_df.to_excel(writer, sheet_name='Sheet3')
